@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE Rule PUBLIC "sailpoint.dtd" "sailpoint.dtd">
+<Rule name="HR - Attribute Customization Rule" type="Customization">
+  <Description>
+    This rule is used to customize attributes for the HR application.
+    It generates displayName from firstName and lastName, and userName
+    from the first three letters of firstName and lastName.
+  </Description>
+  <Source>
+    <![CDATA[
+      import sailpoint.object.Identity;
+      import sailpoint.object.Application;
+      import sailpoint.object.Link;
+
+      String firstName = (String) object.getAttribute("firstName");
+      String lastName = (String) object.getAttribute("lastName");
+
+      if (firstName != null && !firstName.isEmpty() && lastName != null && !lastName.isEmpty()) {
+          String displayName = firstName + " " + lastName;
+          object.setAttribute("displayName", displayName);
+
+          String firstPart = firstName.length() > 3 ? firstName.substring(0, 3) : firstName;
+          String lastPart = lastName.length() > 3 ? lastName.substring(0, 3) : lastName;
+
+          String userName = (firstPart + lastPart).toLowerCase();
+          object.setAttribute("userName", userName);
+      }
+
+      return object;
+    ]]>
+  </Source>
+</Rule>

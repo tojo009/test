@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE Application PUBLIC "sailpoint.dtd" "sailpoint.dtd">
+<Application name="HR Source" type="DelimitedFile">
+  <Attributes>
+    <Map>
+      <entry key="file" value="/path/to/your/hr_data.csv"/>
+      <entry key="delimiter" value=","/>
+      <entry key="hasHeader" value="true"/>
+    </Map>
+  </Attributes>
+  <Schemas>
+    <Schema>
+      <Attribute name="firstName" type="string"/>
+      <Attribute name="lastName" type="string"/>
+      <Attribute name="displayName" type="string"/>
+      <Attribute name="userName" type="string"/>
+    </Schema>
+  </Schemas>
+  <CustomizationRule>
+    <Reference class="sailpoint.object.Rule" name="HR - Attribute Customization Rule"/>
+  </CustomizationRule>
+  <IdentityAttribute name="firstname" source="firstName"/>
+  <IdentityAttribute name="lastname" source="lastName"/>
+  <IdentityAttribute name="displayName" source="displayName"/>
+  <IdentityAttribute name="name" source="userName"/>
+</Application>
