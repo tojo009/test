@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE Workflow PUBLIC "sailpoint.dtd" "sailpoint.dtd">
+<Workflow explicitlyModified="true" name="Example Joiner Workflow" type="IdentityLifecycle" taskType="Identity">
+  <Description>
+    An example workflow to provision a new user.
+  </Description>
+  <Variable initializer="true" name="trace"/>
+  <Variable name="identityName"/>
+  <Variable name="plan"/>
+
+  <Step icon="Start" name="Start" posX="25" posY="25">
+    <Transition to="Approve New Account"/>
+  </Step>
+
+  <Step icon="Task" name="Approve New Account" posX="150" posY="25">
+    <Description>
+      A manager must approve the new account request.
+    </Description>
+    <WorkItem assigner="rule:getManager"
+              escalationStyle="none"
+              form="Some Form"
+              mode="serial"
+              notificationTemplate="WorkItem-Default"
+              owner="rule:getManager"
+              renderer="swf"
+              type="Approval"/>
+    <Transition to="Provision New Account" when="approved"/>
+    <Transition to="End" when="rejected"/>
+  </Step>
+
+  <Step icon="Task" name="Provision New Account" posX="300" posY="25">
+    <Arg name="identityName" value="ref:identityName"/>
+    <Arg name="plan" value="ref:plan"/>
+    <Script>
+      <Source>
+        import sailpoint.api.Provisioner;
+        import sailpoint.object.ProvisioningPlan;
+
+        ProvisioningPlan plan = new ProvisioningPlan();
+        // ... more provisioning logic here ...
+
+        Provisioner p = new Provisioner(context);
+        p.execute(plan);
+      </Source>
+    </Script>
+    <Transition to="End"/>
+  </Step>
+
+  <Step icon="Stop" name="End" posX="450" posY="25"/>
+
+</Workflow>

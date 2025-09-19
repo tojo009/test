@@ -1,0 +1,7 @@
+langchain
+langchain-community
+ollama
+beautifulsoup4
+chromadb
+lxml
+langchain-text-splitters

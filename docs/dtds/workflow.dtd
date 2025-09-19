@@ -1,0 +1,11 @@
+<!--
+This is a placeholder for the SailPoint IIQ Workflow DTD.
+
+Please add the actual DTD file content here. The DTD provides the formal
+definition of the Workflow XML structure, and having it in the RAG context
+will help the LLM better understand the roles of different XML elements
+and attributes.
+-->
+
+<!ELEMENT Workflow (Attributes?, Variables?, Step+)>
+<!-- A simplified, placeholder DTD -->

@@ -1,0 +1,18 @@
+This is a placeholder for SailPoint IIQ JavaDoc information.
+
+To get the most out of the code analysis, you should add text-based
+exports of the SailPoint IIQ JavaDocs here. This is especially important
+for understanding the beans, methods, and classes available in scriptlets
+(e.g., within <Script> or <Source> tags in the XML).
+
+For example:
+
+Class sailpoint.api.SailPointContext
+-------------------------------------
+Provides access to the IdentityIQ object model and database.
+
+Methods:
+- getObject(Class type, String name): Gets a SailPointObject by type and name.
+- getObjectById(Class type, String id): Gets a SailPointObject by type and ID.
+- saveObject(SailPointObject spo): Saves a SailPointObject to the database.
+... and so on.
